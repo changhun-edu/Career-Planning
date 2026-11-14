@@ -952,6 +952,9 @@ details.acc[open] > summary .svb,details.acc[open] > summary .svbar{display:none
 body.hasdock main{padding-bottom:168px}
 body.hasdock .licbtn{bottom:calc(126px + env(safe-area-inset-bottom))}
 .toast.withdock{bottom:calc(126px + env(safe-area-inset-bottom))}
+/* 학교 연장통 바로가기로 찾아온 자리 표시 */
+.qfind{animation:qfind 1.2s 3;border-radius:10px;scroll-margin-top:130px}
+@keyframes qfind{0%,40%{box-shadow:0 0 0 4px rgba(31,95,191,.4)}100%{box-shadow:0 0 0 0 rgba(31,95,191,0)}}
 </style>
 </head>
 <body>
@@ -4255,16 +4258,22 @@ function init(){
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#licWrap").hidden) licCloseReq(); });
 
   // 시작: 새로고침이면 보던 탭·스크롤 위치를 그대로, 처음이면 홈(또는 직전 탭). URL에는 해시를 남기지 않음
+  // 학교 연장통 바로가기(?q=낱말): 주소에서 먼저 지우고, 첫 화면에서 시작해 그 말이 있는 자리로 갑니다
+  let findQ="";
+  try{ findQ=(new URLSearchParams(location.search).get("q")||"").trim(); }catch(e){}
+  if(findQ){ try{ history.replaceState(history.state, "", location.pathname); }catch(e){} }
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   const hs = history.state||{};
   let start = "home", armed=false, sy=0;
   try{ start = sessionStorage.getItem("vpTab") || "home"; armed = sessionStorage.getItem("vpArmed")==="1"; sy = +sessionStorage.getItem("vpScroll")||0; }catch(e){}
   if(hs.tab && !hs.guard){ start = hs.tab; }
   else { armed=false; sy=0; }
+  if(findQ){ start="home"; sy=0; }
   try{ history.replaceState(hs.tab && !hs.guard ? hs : {tab:start, base:1}, "", cleanURL()); }catch(e){}
   if(hs.guard){ try{ history.pushState({tab:start}, "", cleanURL()); armed=true; }catch(e){} }
   show(start,false);
   if(sy>0) setTimeout(()=>window.scrollTo(0,sy), 80);
+  if(findQ) setTimeout(()=>findOnOpen(findQ), 30);
   // 첫 사용자 조작 때 '보호 기록'을 깔아 둠(조작 없이 쌓은 기록은 일부 브라우저가 건너뛰기 때문)
   function arm(){
     if(armed) return; armed=true;
@@ -4276,6 +4285,44 @@ function init(){
   window.addEventListener("beforeunload", persist);
   document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="hidden") persist(); });
   window.addEventListener("hashchange", ()=>{ if(location.hash){ try{ history.replaceState(history.state, "", cleanURL()); }catch(e){} } });
+}
+/* 학교 연장통 바로가기: ① 규정·조견표에 있으면 자료실 검색에 넣어 펼치고 ② 아니면 그 말이 있는 탭을 열어 그 자리를 표시합니다 */
+function findOnOpen(q){
+  const norm=t=>String(t).toLowerCase().replace(/<[^>]+>/g,"").replace(/\s+/g,"");
+  const words=q.split(/\s+/).filter(w=>w.length>=2).sort((a,b)=>b.length-a.length);
+  const raw=[q,...words].filter((w,i,a)=>w&&a.indexOf(w)===i);
+  const mark=el=>{ if(!el) return; setTimeout(()=>{ el.scrollIntoView({block:"center"}); el.classList.add("qfind"); setTimeout(()=>el.classList.remove("qfind"),4000); },80); };
+  for(const w of raw){
+    const qn=norm(w);
+    /* ① 규정·조견표(용어 사전 포함) */
+    const r=RULES.find(x=>(x.t+x.h.replace(/<[^>]+>/g,"")).includes(w));
+    if(r){
+      show("rules",true);
+      $("#ruleQ").value=w; renderRules();
+      const m=$("#rules mark"); mark(m?(m.closest("li,p,tr,dd,dt,div")||m):$("#rules details"));
+      return;
+    }
+    /* ② 그 밖의 화면 */
+    for(const tab of ["guide","calc","plan","cut","sim","home"]){
+      const page=$("#p-"+tab); if(!page) continue;
+      show(tab,false);
+      if(!norm(page.textContent).includes(qn)) continue;
+      const locate=()=>{
+        let hit=null;
+        const walk=document.createTreeWalker(page, NodeFilter.SHOW_ELEMENT);
+        for(let n; (n=walk.nextNode());) if(!/^(SCRIPT|STYLE|SELECT|OPTION|BUTTON|INPUT|TEXTAREA)$/.test(n.tagName) && norm(n.textContent).includes(qn)) hit=n;
+        if(!hit) return null;
+        for(let dd=hit.closest("details"); dd; dd=dd.parentElement&&dd.parentElement.closest("details")) dd.open=true;
+        const target=hit.closest("li,tr,p,dd,details,.card,div")||hit;
+        return target.getClientRects().length ? target : null;   /* 숨은 안내 문구(알림 등)는 건너뜀 */
+      };
+      if(!locate()) continue;
+      if(tab!=="home"){ show("home",false); show(tab,true); }   /* 탭을 다시 그리므로 자리를 한 번 더 찾습니다 */
+      mark(locate());
+      return;
+    }
+  }
+  show("home",false);
 }
 init();
 })();
