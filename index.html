@@ -672,6 +672,34 @@ footer .fby{margin:0;font-weight:600;color:var(--ink2)}
 #impDock .btn{flex:0 0 auto}
 .rng > *{min-width:0}
 @media(max-width:480px){.rng input[type=month]{padding-left:7px;padding-right:4px;font-size:14.5px}}
+/* ---- 내 정보 지우기 ---- */
+.wipebtn{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #e3a5a0;background:var(--bad-l);color:var(--bad);border-radius:999px;height:36px;padding:0 13px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.wipebtn:hover{background:var(--bad);border-color:var(--bad);color:#fff}
+.wipebtn[hidden]{display:none}
+.savestate.off{font-size:12px!important;color:var(--warn)}.savestate.off::before{content:""!important}
+.top .tools{flex:0 0 auto}
+.top .logo{min-width:0}
+@media(max-width:560px){.wipebtn .lg{display:none}.wipebtn{padding:0 11px}.top.haswipe .savestate{display:none}}
+@media(max-width:400px){.top.haswipe .logo b{font-size:14.5px;letter-spacing:-.6px}.top.haswipe .logo{gap:7px}}
+@media(max-width:350px){.top.haswipe .logo .mk{display:none}}
+.wipecard{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bad-l);border:1px solid #efc9c6;border-radius:18px;padding:13px 15px;margin:16px 0 4px;color:#7a231e}
+.wipecard > div{flex:1 1 200px;font-size:13.5px}
+.wipecard b{display:block;font-size:15px}
+.wipecard .btn,.wipebox .btn.go{background:var(--bad);border-radius:999px}
+.wipecard .btn:hover,.wipebox .btn.go:hover{background:#9f2d26}
+.wipebox{background:#fff;width:calc(100% - 32px);max-width:420px;border-radius:24px;padding:22px 20px 18px;box-shadow:0 12px 44px rgba(15,22,35,.3);max-height:88vh;overflow:auto}
+#wipeWrap{align-items:center}
+.wipebox h2{margin:0 0 8px;font-size:19px}
+.wipebox p{font-size:14px;color:var(--ink2);margin:0 0 10px}
+.wipebox .btn{width:100%;margin-top:8px;min-height:48px;border-radius:999px}
+.wipebox .saved{background:var(--good-l);color:#13573a;border-radius:16px;padding:10px 13px;font-size:13.5px}
+.wipedone{position:relative;background:var(--good-l);color:#13573a;border-radius:18px;padding:14px 16px;margin:0 0 14px;font-size:14px}
+.wipedone b{font-size:15.5px;display:block;margin-bottom:2px}
+.wipedone.warn{background:var(--warn-l);color:#6b4a12}
+.chk.nostore{border-radius:16px;align-items:flex-start;padding:12px 14px;margin:10px 0}
+.chk.nostore input{margin-top:2px;flex:0 0 auto}
+.chk.nostore small{display:block;font-size:12.5px;color:var(--muted);line-height:1.5}
+.chk.nostore:has(input:checked){border-color:var(--good);background:var(--good-l)}
 /* 학교 연장통 바로가기로 찾아온 자리 표시 */
 .qfind{animation:qfind 1.2s 3;border-radius:10px;scroll-margin-top:130px}
 @keyframes qfind{0%,40%{box-shadow:0 0 0 4px rgba(31,95,191,.4)}100%{box-shadow:0 0 0 0 rgba(31,95,191,0)}}
@@ -687,6 +715,7 @@ footer .fby{margin:0;font-weight:600;color:var(--ink2)}
       </button>
       <div class="tools">
         <span class="savestate" id="saveState" aria-live="polite"></span>
+        <button type="button" class="wipebtn" id="wipeBtn" data-wipe="1" aria-label="내 정보 지우기" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg><span><span class="lg">내 정보 </span>지우기</span></button>
         <button class="icon-btn more" id="moreBtn" aria-label="메뉴" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="#4a5568"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
         <div class="menu-pop" id="menuPop" hidden>
           <button id="personaBtn">내 상황 다시 고르기</button>
@@ -695,7 +724,7 @@ footer .fby{margin:0;font-weight:600;color:var(--ink2)}
           <button id="saveBtn">내 자료 파일로 저장</button>
           <button data-impopen="1">나이스 기록으로 채우기</button>
           <button id="loadBtn">저장한 파일 불러오기</button>
-          <button id="resetBtn2" class="danger-t">입력 모두 지우기</button>
+          <button data-wipe="1" class="danger-t">내 정보 지우기</button>
         </div>
         <input type="file" id="fileIn" accept="application/json,.json" class="hide">
       </div>
@@ -711,6 +740,7 @@ footer .fby{margin:0;font-weight:600;color:var(--ink2)}
 </header>
 
 <main class="wrap">
+<div class="wipedone" id="wipeDone" role="status" hidden><span id="wipeDoneMsg"></span> <button type="button" class="linkbtn" id="wipeDoneX">확인</button></div>
 <div class="demobar hide" id="demoBar"><span><b>예시 자료</b> 보는 중 · 내 자료는 따로 보관됨</span><button type="button" class="btn sm" id="demoExit">내 자료로</button></div>
 
 <!-- ============ HOME ============ -->
@@ -877,6 +907,7 @@ footer .fby{margin:0;font-weight:600;color:var(--ink2)}
         <input type="file" id="impFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
       </label>
       <div class="imp-priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>파일은 이 기기 안에서만 읽습니다.</b> 어디로도 보내지 않고, 파일 자체는 저장하지 않습니다. 성명·가족·주소·징계 기록은 쓰지 않으며, 점수 계산에 필요한 값(학교 이름, 근무 기간, 연도별 실적 등)만 이 브라우저에 남깁니다.</span></div>
+      <label class="chk nostore"><input type="checkbox" data-nostore="1"><span><b>이 기기에 저장하지 않기</b><small>공용 PC라면 켜 두세요. 새로 고침하거나 탭을 닫으면 자료가 사라집니다. 이미 저장된 자료도 이 브라우저에서 지웁니다.</small></span></label>
       <div id="impErr" role="alert"></div>
       <div class="btn-row"><button type="button" class="btn ghost sm" id="impCancel">돌아가기</button></div>
     </div>
@@ -1075,8 +1106,8 @@ footer .fby{margin:0;font-weight:600;color:var(--ink2)}
     <button class="btn" data-go="sim">이 점수로 미래 시뮬레이션 →</button>
     <button class="btn ghost" data-go="plan">보충 전략 보기</button>
     <button class="btn ghost" data-print="1">요약 인쇄·PDF</button>
-    <button class="btn danger sm" id="resetBtn" style="margin-left:auto">입력 초기화</button>
   </div>
+  <div class="wipecard hide" id="wipeCalc"><div><b>다 보셨으면 지우고 나가세요</b>점수와 근무 기록이 화면과 브라우저에 남아 있습니다.</div><button type="button" class="btn" data-wipe="1">내 정보 지우기</button></div>
   </div><!-- /calcRest -->
 </section>
 
@@ -1298,6 +1329,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
   </div>
 </div>
 
+<div class="licwrap" id="wipeWrap" hidden><div class="wipebox" role="alertdialog" aria-modal="true" aria-labelledby="wipeT" aria-describedby="wipeD">
+  <h2 id="wipeT">내 정보를 모두 지울까요?</h2>
+  <p id="wipeD">입력한 점수, 근무 기록, 시뮬레이션 계획을 이 브라우저에서 지우고 새로 고칩니다. <b>지우면 되돌릴 수 없습니다.</b></p>
+  <div class="saved" id="wipeSaved" hidden>파일 저장을 요청했습니다. 내려받은 파일이 있는지 확인한 뒤 지워 주세요.</div>
+  <button type="button" class="btn ghost" id="wipeSave">먼저 내 자료를 파일로 저장</button>
+  <button type="button" class="btn go" id="wipeGo">모두 지우기</button>
+  <button type="button" class="btn ghost" id="wipeNo">취소</button>
+</div></div>
 <div class="dock" id="impDock"><div class="wrap"><div style="flex:1;min-width:0"><div class="lbl" id="impDockLbl"></div><div class="tot num" id="impDockTot"></div></div><button type="button" class="btn" data-impgo="1">내 점수에 채우기</button></div></div>
 
 <script>
@@ -1411,10 +1450,67 @@ function migrate(st){
 }
 let saveT=null;
 function cleanURL(){ return location.pathname+location.search; }
-function saveNow(){ if(!saveT) return; clearTimeout(saveT); saveT=null; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ saveT=null; const el=document.getElementById("saveState");
+function saveNow(){ if(!saveT) return; clearTimeout(saveT); saveT=null; if(wiped||noStore) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function save(){ if(wiped) return; updateWipe(); clearTimeout(saveT); saveT=setTimeout(()=>{ saveT=null; if(wiped) return; const el=document.getElementById("saveState"); if(noStore){ if(el){ el.textContent="저장 안 함"; el.classList.remove("err"); el.classList.add("off"); } return; } if(el) el.classList.remove("off");
   try{ localStorage.setItem(KEY, JSON.stringify(S)); if(el){ const d=new Date(); el.textContent="✓ 저장됨 "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); el.classList.remove("err"); } }
   catch(e){ if(el){ el.textContent="저장 안 됨"; el.classList.add("err"); el.title="브라우저 설정 때문에 이 기기에 저장되지 않습니다. 메뉴의 '파일로 저장'을 쓰세요."; } } },150); }
+
+/* ------------------------------------------------------------------
+   내 정보 지우기 · 이 기기에 저장하지 않기
+------------------------------------------------------------------ */
+let wiped=false, noStore=false, memBackup=null;
+const WKEY = KEY+".wipe";   // 같은 사이트를 연 다른 탭에도 삭제를 알림
+function ourKeys(){ const a=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith("vpNavigator")) a.push(k); } }catch(e){} return a; }
+function hasBackup(){ if(memBackup) return true; try{ return !!localStorage.getItem(KEY+".backup"); }catch(e){ return false; } }
+// 개인이 넣은 값이 있는지(탭·입력 방식 같은 화면 상태는 제외)
+function hasPrivate(st){
+  const pick=s=>JSON.stringify([{...s.profile,baseYear:0,special:0}, s.train, s.research, s.items, {...s.quick,bmode:0}, s.bonusNone, s.guide.hireYear, s.guide.leave, s.guide.q1, s.guide.checks, s.sim.plans]);
+  return pick(st)!==pick(defState());
+}
+function updateWipe(){ const on=!wiped && (!!IMP || hasBackup() || hasPrivate(S)); const b=document.getElementById("wipeBtn"); if(!b) return; b.hidden=!on;
+  document.querySelector("header.top").classList.toggle("haswipe",on); $$(".wipecard").forEach(c=>c.classList.toggle("hide",!on)); }
+function setNoStore(v){
+  noStore=v; $$("[data-nostore]").forEach(e=>e.checked=v);
+  if(v){ clearTimeout(saveT); saveT=null; try{ memBackup=localStorage.getItem(KEY+".backup")||memBackup; }catch(e){} ourKeys().forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); }
+  else if(memBackup){ try{ localStorage.setItem(KEY+".backup",memBackup); memBackup=null; }catch(e){} }
+  save(); toast(v?"이 기기에 저장하지 않습니다. 새로 고침하거나 탭을 닫으면 입력이 사라집니다.":"다시 이 브라우저에 저장합니다.");
+}
+let wipeLast=null;
+function wipeHide(){ $("#wipeWrap").hidden=true; document.body.style.overflow=""; if(wipeLast&&wipeLast.focus) wipeLast.focus(); }
+function wipeOpen(){
+  wipeLast=document.activeElement; $("#menuPop").hidden=true; $("#wipeSaved").hidden=true;
+  $("#wipeSave").classList.toggle("hide", !hasBackup() && !hasPrivate(S)); $("#wipeSave").textContent="먼저 내 자료를 파일로 저장";
+  $("#wipeWrap").hidden=false; document.body.style.overflow="hidden"; $("#wipeNo").focus();
+  try{ history.pushState({...(history.state||{}), tab:S.tab, guard:undefined, wipe:1}, "", cleanURL()); }catch(e){}
+}
+function wipeCancel(){ if(history.state&&history.state.wipe) history.back(); else wipeHide(); }
+function exportState(){ // 예시를 보는 중이면 따로 보관한 내 자료를 내보냄
+  if(S.demo){ let b=memBackup; try{ b=b||localStorage.getItem(KEY+".backup"); }catch(e){} if(b) return JSON.stringify(JSON.parse(b),null,2); }
+  return JSON.stringify(S,null,2); }
+function downloadState(){
+  const blob=new Blob([exportState()],{type:"application/json"}), a=document.createElement("a"), d=new Date(); a.href=URL.createObjectURL(blob);
+  a.download=`교감자격연수_내자료_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}.json`;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
+}
+function doWipe(tell){
+  wiped=true; clearTimeout(saveT); saveT=null; undoFn=null; memBackup=null; IMP=null; S=defState();
+  try{ if(tell){ localStorage.setItem(WKEY,String(Date.now())); } }catch(e){}
+  ourKeys().forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+  try{ ["vpTab","vpScroll","vpArmed"].forEach(k=>sessionStorage.removeItem(k)); sessionStorage.setItem("vpWiped", ourKeys().length?"0":"1"); }catch(e){}
+  document.body.innerHTML="";   // 뒤로가기로 예전 화면이 되살아나도 내용이 없도록
+  location.replace(location.pathname);
+}
+function wipeInit(){
+  let w=null; try{ w=sessionStorage.getItem("vpWiped"); sessionStorage.removeItem("vpWiped"); }catch(e){}
+  if(w!==null){ try{ history.replaceState({tab:"home"}, "", cleanURL()); }catch(e){} const el=$("#wipeDone"); el.hidden=false; el.classList.toggle("warn",w==="0");
+    $("#wipeDoneMsg").innerHTML = w==="1"? `<b>✓ 모두 지웠습니다</b>이 브라우저에 남은 내 정보가 없습니다. 공용 PC라면 <strong>내려받은 나이스 엑셀 파일과 저장한 자료 파일</strong>도 다운로드 폴더와 휴지통에서 지워 주세요.` : `<b>일부가 남았을 수 있습니다</b>브라우저가 삭제를 막았습니다. 브라우저 설정에서 이 사이트의 데이터를 직접 지워 주세요.`; }
+  $("#wipeWrap").addEventListener("click", e=>{ if(e.target.id==="wipeWrap") wipeCancel(); });
+  document.addEventListener("keydown", e=>{ if($("#wipeWrap").hidden) return; if(e.key==="Escape"){ wipeCancel(); return; }
+    if(e.key==="Tab"){ const f=$$("#wipeWrap button").filter(b=>b.getClientRects().length), i=f.indexOf(document.activeElement); e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus(); } });
+  document.addEventListener("change", e=>{ if(e.target.matches&&e.target.matches("[data-nostore]")) setNoStore(e.target.checked); });
+  window.addEventListener("storage", e=>{ if(e.key===WKEY && e.newValue && !wiped) doWipe(false); });
+  window.addEventListener("pageshow", e=>{ if(e.persisted && wiped) location.reload(); });
+}
 
 /* ------------------------------------------------------------------
    유틸
@@ -2127,7 +2223,7 @@ function renderCalcOut(){
   applyModeUI();
   const E = evaluateNow();
   const by=+S.profile.baseYear;
-  const ct=$("#ctxTxt"); if(ct) ct.innerHTML = `<b>${by}.2.${isLeap(by)?29:28}. 기준</b> · ${(S.profile.special===true||S.profile.special==="true")?"특수(초등) 교사":"초등 교사"}`;
+  const ct=$("#ctxTxt"); if(ct) ct.innerHTML = `<b>${by}.2.${isLeap(by)?29:28}. 기준</b> · ${(S.profile.special===true||S.profile.special==="true")?"특수(초등) 교사":"초등 교사"}${noStore?" · <b>이 기기에 저장 안 함</b>":""}`;
   if(isQuick()){
     const Q=S.quick;
     $("#qvCareer").textContent = (Q.careerFull||Q.careerY!=="")? f3(E.car.total)+"점" : "";
@@ -3175,12 +3271,12 @@ const DEMO = {
 };
 const BKEY = KEY+".backup";
 function startDemo(){
-  if(!S.demo){ try{ localStorage.setItem(BKEY, JSON.stringify(S)); }catch(e){ if(!confirm("이 기기에 보관할 수 없어 예시를 보면 지금 입력이 사라집니다. 계속할까요? (메뉴에서 먼저 파일로 저장할 수 있습니다)")) return; } }
+  if(!S.demo && noStore) memBackup=JSON.stringify(S); else if(!S.demo){ try{ localStorage.setItem(BKEY, JSON.stringify(S)); }catch(e){ if(!confirm("이 기기에 보관할 수 없어 예시를 보면 지금 입력이 사라집니다. 계속할까요? (메뉴에서 먼저 파일로 저장할 수 있습니다)")) return; } }
   const tab=S.tab; S=fromSaved(JSON.parse(JSON.stringify(DEMO))); S.tab=tab; save(); rerenderAll(); show("home",true);
   toast("예시 자료를 불러왔습니다. 화면 위 띠에서 언제든 내 자료로 돌아갈 수 있습니다.");
 }
 function exitDemo(){
-  let back=null; try{ back=localStorage.getItem(BKEY); }catch(e){}
+  let back=memBackup; memBackup=null; try{ back=back||localStorage.getItem(BKEY); }catch(e){}
   const tab=S.tab; S = back? fromSaved(JSON.parse(back)) : defState(); S.demo=false; S.tab=tab;
   try{ localStorage.removeItem(BKEY); }catch(e){}
   save(); rerenderAll(); toast("내 자료로 돌아왔습니다.");
@@ -3491,6 +3587,7 @@ function impRefresh(){
 function renderImp(){
   const I=IMP; $("#impWrap").classList.toggle("hide",!impOpen); $("#calcRest").classList.toggle("hide",impOpen); $("#calcHead").classList.toggle("hide",impOpen);
   $("#impDock").classList.toggle("on", !!(impOpen&&I&&S.tab==="calc"));
+  updateWipe();
   if(!impOpen) return;
   $("#impPick").classList.toggle("hide",!!I); $("#impReview").classList.toggle("hide",!I);
   if(!I) return;
@@ -3508,7 +3605,7 @@ function renderImp(){
     <div class="imp-h"><h2>자동으로 채운 내용</h2></div><p class="hint" style="margin:0 2px">항목을 누르면 어떤 기록을 근거로 했는지 볼 수 있습니다.</p>
     <div class="imp-auto" id="impAuto"></div>
     <div class="btn-row"><button type="button" class="btn" data-impgo="1">내 점수에 채우기</button><button type="button" class="btn ghost" id="impAgain">다른 파일 고르기</button><button type="button" class="btn ghost" id="impCancel2">취소</button></div>
-    <p class="hint">채우면 '자세히 입력'의 기존 내용이 바뀝니다. 직후에 '되돌리기'를 누르면 복구됩니다. '빠른 입력' 내용은 그대로입니다.</p>`;
+    <p class="hint">채우면 '자세히 입력'의 기존 내용이 바뀝니다. 직후에 '되돌리기'를 누르면 복구됩니다. '빠른 입력' 내용은 그대로입니다.</p><div class="wipecard" id="wipeImp"><div><b>다 보셨으면 지우고 나가세요</b>점수와 근무 기록이 화면과 브라우저에 남아 있습니다.</div><button type="button" class="btn" data-wipe="1">내 정보 지우기</button></div>`;
   impRefresh();
 }
 function openImport(){
@@ -3582,7 +3679,7 @@ function renderTab(tab){
    이벤트
 ------------------------------------------------------------------ */
 function init(){
-  load();
+  load(); wipeInit();
   const sel=$("#baseYearSel");
   for(let y=2026;y<=2032;y++){ const o=document.createElement("option"); o.value=y; o.textContent=`${y}.2.${isLeap(y)?29:28}. (${y}년 자격연수)`; sel.appendChild(o); }
   bindInputs(); toggleQ(); renderJobRows(); renderContestRows(); renderBundles();
@@ -3622,6 +3719,7 @@ function init(){
     if(!tp.hidden && !e.target.closest("#termPop")) tp.hidden=true;
     const t=e.target.closest("button"); if(!t) return;
     if(t.dataset.clsoff){ const it=S.items.find(x=>x.id===+t.dataset.clsoff); if(it){ delete it.clsBy; save(); const sy=window.scrollY; renderBundles(); renderCalcOut(); renderDock(); window.scrollTo(0,sy); } return; }
+    if(t.dataset.wipe){ wipeOpen(); return; }
     if(t.dataset.impopen){ openImport(); return; }
     if(t.dataset.impgo){ impApply(); return; }
     if(t.dataset.tab){ show(t.dataset.tab,true); return; }
@@ -3693,7 +3791,10 @@ function init(){
     switch(t.id){
       case "logoBtn": show("home",true); break;
       case "moreBtn": { const m=$("#menuPop"); m.hidden=!m.hidden; t.setAttribute("aria-expanded",!m.hidden); e.stopPropagation(); break; }
-      case "resetBtn2": $("#menuPop").hidden=true; $("#resetBtn").click(); break;
+      case "wipeNo": wipeCancel(); break;
+      case "wipeGo": doWipe(true); break;
+      case "wipeSave": downloadState(); $("#wipeSaved").hidden=false; t.textContent="파일 다시 저장"; break;
+      case "wipeDoneX": $("#wipeDone").hidden=true; break;
       case "printBtn": doPrint(); break;
       case "ctxEdit": $("#ctxBox").classList.toggle("hide"); t.textContent = $("#ctxBox").classList.contains("hide")? "기준일·대상 바꾸기" : "닫기"; break;
       case "personaBtn": $("#menuPop").hidden=true; S.persona=null; save(); show("home",true); break;
@@ -3706,12 +3807,7 @@ function init(){
       case "addYear": { const p=S.sim.plans[S.sim.active]; p.push({...(p[p.length-1]||defRow())}); save(); renderSimRows(); renderSimResult(); break; }
       case "delYear": { const p=S.sim.plans[S.sim.active]; if(p.length>1){ const snap=snapshot(); setTimeout(()=>toast("마지막 학년도를 삭제했습니다.", ()=>restore(snap)),0); p.pop(); if(S.sim.sel>=p.length){ S.sim.sel=null; $("#yearDetail").innerHTML=""; } save(); renderSimRows(); renderSimResult(); } break; }
       case "copyPlan": { const o=S.sim.active==="A"?"B":"A"; if(confirm(`계획 ${S.sim.active}의 내용을 계획 ${o}에 덮어쓸까요?`)){ S.sim.plans[o]=JSON.parse(JSON.stringify(S.sim.plans[S.sim.active])); save(); renderSimResult(); } break; }
-      case "resetBtn": if(confirm("입력한 내용을 모두 지울까요? 지운 직후에는 '되돌리기'로 복구할 수 있습니다.")){ const snap=snapshot(); setTimeout(()=>toast("입력을 모두 지웠습니다.", ()=>restore(snap)),0); const tab=S.tab; S=defState(); S.tab=tab; save(); bindInputs(); toggleQ(); renderJobRows(); renderContestRows(); renderBundles(); renderTab(tab); } break;
-      case "saveBtn": {
-        const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
-        const a=document.createElement("a"); a.href=URL.createObjectURL(blob); const d=new Date();
-        a.download=`교감자격연수_내자료_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}.json`;
-        document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); $("#menuPop").hidden=true; break; }
+      case "saveBtn": downloadState(); $("#menuPop").hidden=true; break;
       case "impCancel": case "impCancel2": closeImport(); window.scrollTo(0,0); break;
       case "impAgain": IMP=null; renderImp(); renderDock(); window.scrollTo(0,0); break;
       case "loadBtn": $("#menuPop").hidden=true; $("#fileIn").click(); break;
@@ -3728,6 +3824,7 @@ function init(){
   let rz=null; let lastW=window.innerWidth;
   window.addEventListener("resize", ()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(Math.abs(window.innerWidth-lastW)<20) return; lastW=window.innerWidth; if(S.tab==="cut") renderCut(); if(S.tab==="sim") renderSimResult(); },200); });
   updateDemoBar();
+  updateWipe();
   try{ if(localStorage.getItem(KEY)) $("#saveState").textContent="✓ 자동 저장"; }catch(e){}
   document.addEventListener("keydown", e=>{ if((e.key==="Enter"||e.key===" ") && e.target.classList && e.target.classList.contains("term")){ e.preventDefault(); showTerm(e.target); } if(e.key==="Escape"){ $("#termPop").hidden=true; } });
   window.addEventListener("scroll", ()=>{ const tp=$("#termPop"); if(tp && !tp.hidden && Date.now()-termShownAt>400) tp.hidden=true; }, {passive:true});
@@ -3736,6 +3833,7 @@ function init(){
   // 뒤로가기: 탭 이동 기록을 따라가고, 맨 처음(보호 기록)에 닿으면 사이트를 떠나지 않고 홈에 머묾
   window.addEventListener("popstate", e=>{
     const st=e.state||{};
+    if(!$("#wipeWrap").hidden){ wipeHide(); if(st.tab===S.tab && !st.guard) return; }
     if(impSkip){ impSkip=false; if(st.tab===S.tab && !st.guard) return; }
     if(impOpen && !st.imp){ closeImport(true); if(st.tab===S.tab && !st.guard){ window.scrollTo(0,0); return; } }
     $("#menuPop").hidden=true; $("#termPop").hidden=true;
@@ -3782,7 +3880,7 @@ function init(){
     try{ history.replaceState({guard:1, tab:"home"}, "", cleanURL()); history.pushState({tab:S.tab}, "", cleanURL()); sessionStorage.setItem("vpArmed","1"); }catch(e){}
   }
   ["pointerdown","keydown","touchstart"].forEach(ev=>document.addEventListener(ev, arm, {capture:true, passive:true}));
-  function persist(){ try{ sessionStorage.setItem("vpTab", S.tab); sessionStorage.setItem("vpScroll", String(Math.round(window.scrollY))); }catch(e){} saveNow(); }
+  function persist(){ if(wiped) return; try{ sessionStorage.setItem("vpTab", S.tab); sessionStorage.setItem("vpScroll", String(Math.round(window.scrollY))); }catch(e){} saveNow(); }
   window.addEventListener("pagehide", persist);
   window.addEventListener("beforeunload", persist);
   document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="hidden") persist(); });
